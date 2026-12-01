@@ -55,4 +55,4 @@ jobs:
         with:
           name: npm-package
           path: artifacts
-      - run: npm publish artifacts/*.tgz --provenance --access public
+      - run: npm publish ./artifacts/*.tgz --provenance --access public
