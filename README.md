@@ -12,7 +12,7 @@ SDK oficial con **cero dependencias** para la [API Pública de DTE de IA ERP](ht
 ## Instalación
 
 ```bash
-npm install github:IA-ERP/sdk-ts
+npm install @ia-erp/dte
 ```
 
 ## Inicio rápido

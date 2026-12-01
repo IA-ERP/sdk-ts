@@ -3,7 +3,12 @@
   "version": "1.0.0",
   "description": "SDK oficial de TypeScript/JavaScript para la API Pública de DTE de IA ERP (Chile SII). Cero dependencias, compatible con Node 20+, Cloudflare Workers, Bun y Deno.",
   "license": "MIT",
+  "author": "IA ERP <soporte@ia-erp.cl>",
   "type": "module",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -17,15 +22,19 @@
     "node": ">=20.0.0"
   },
   "scripts": {
+    "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.json",
     "prepare": "npm run build",
     "test": "npm run build && node --test test/client.test.mjs"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/IA-ERP/sdk-ts.git"
+    "url": "git+https://github.com/IA-ERP/sdk-ts.git"
   },
-  "homepage": "https://docs.ia-erp.cl",
+  "bugs": {
+    "url": "https://github.com/IA-ERP/sdk-ts/issues"
+  },
+  "homepage": "https://docs.ia-erp.cl/sdks",
   "keywords": ["ia-erp", "dte", "sii", "chile", "boleta", "factura", "facturacion-electronica", "webhooks"],
   "devDependencies": {
     "typescript": "^5.9.0"

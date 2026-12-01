@@ -1,0 +1,58 @@
+# Publica @ia-erp/dte en npm al publicar un GitHub Release (vX.Y.Z), usando Trusted Publishing (OIDC) con provenance.
+name: Publish
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: startsWith(github.event.release.tag_name, 'v') && !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Verify package version matches release tag
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
+        run: |
+          PKG_VER=$(node -p "require('./package.json').version")
+          if [ "v${PKG_VER}" != "${TAG_NAME}" ]; then
+            echo "Tag ${TAG_NAME} does not match package.json version v${PKG_VER}" >&2
+            exit 1
+          fi
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - name: Pack tarball
+        run: |
+          mkdir -p artifacts
+          npm pack --pack-destination artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-package
+          path: artifacts/*.tgz
+
+  npm-publish:
+    needs: [build]
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@ia-erp/dte
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-package
+          path: artifacts
+      - run: npm publish artifacts/*.tgz --provenance --access public
