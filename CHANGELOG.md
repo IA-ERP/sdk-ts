@@ -3,6 +3,11 @@
 Todos los cambios relevantes de `@ia-erp/dte` se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-01
+
+### Cambiado
+- Incluye `CHANGELOG.md` dentro del paquete npm y valida la publicación automatizada con npm Provenance (OIDC Trusted Publishing).
+
 ## [1.0.0] - 2026-12-01
 
 ### Agregado

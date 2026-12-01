@@ -1,6 +1,6 @@
 {
   "name": "@ia-erp/dte",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "SDK oficial de TypeScript/JavaScript para la API Pública de DTE de IA ERP (Chile SII). Cero dependencias, compatible con Node 20+, Cloudflare Workers, Bun y Deno.",
   "license": "MIT",
   "author": "IA ERP <soporte@ia-erp.cl>",
@@ -17,7 +17,7 @@
       "import": "./dist/index.js"
     }
   },
-  "files": ["dist", "README.md", "LICENSE"],
+  "files": ["dist", "README.md", "CHANGELOG.md", "LICENSE"],
   "engines": {
     "node": ">=20.0.0"
   },
